@@ -1,6 +1,6 @@
 package io.github.jaxvanyang.simple_chess.block;
 
-import io.github.jaxvanyang.simple_chess.Chess;
+import io.github.jaxvanyang.simple_chess.Const;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -19,18 +19,37 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class GrabBlock extends Block {
-    public static final TagKey<Block> PIECE_BLOCK = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(
-            "simple_chess", "chess_piece"));
-    public static final TagKey<Item> PIECE_ITEM = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(
-            "simple_chess", "chess_piece"));
+    public static final TagKey<Block> PIECE_BLOCK = TagKey.create(
+            Registries.BLOCK,
+            Identifier.fromNamespaceAndPath(
+                    "simple_chess",
+                    "chess_piece"
+            )
+    );
+    public static final TagKey<Item> PIECE_ITEM = TagKey.create(
+            Registries.ITEM,
+            Identifier.fromNamespaceAndPath(
+                    "simple_chess",
+                    "chess_piece"
+            )
+    );
 
     public GrabBlock(Properties properties) {
         super(properties);
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (hand == InteractionHand.OFF_HAND || !(itemStack.is(PIECE_ITEM) && itemStack.getCount() == 1 && state.is(PIECE_BLOCK))) {
+    protected InteractionResult useItemOn(
+            ItemStack itemStack,
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            InteractionHand hand,
+            BlockHitResult hitResult
+    ) {
+        if (hand == InteractionHand.OFF_HAND || !(itemStack.is(PIECE_ITEM) && itemStack.count() == 1 && state.is(
+                PIECE_BLOCK))) {
             return super.useItemOn(itemStack, state, level, pos, player, hand, hitResult);
         }
 
@@ -39,8 +58,8 @@ public class GrabBlock extends Block {
         }
 
         if (!(itemStack.getItem() instanceof BlockItem blockItem)) {
-            Chess.LOGGER.error("expected block item");
-            return ItemInteractionResult.FAIL;
+            Const.LOG.error("expected block item");
+            return InteractionResult.FAIL;
         }
 
         Block block = blockItem.getBlock();
@@ -56,7 +75,13 @@ public class GrabBlock extends Block {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+    protected InteractionResult useWithoutItem(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            BlockHitResult hitResult
+    ) {
         if (!player.getMainHandItem().isEmpty()) {
             return super.useWithoutItem(state, level, pos, player, hitResult);
         }
