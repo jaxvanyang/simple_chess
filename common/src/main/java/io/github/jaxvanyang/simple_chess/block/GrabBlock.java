@@ -4,6 +4,7 @@ import io.github.jaxvanyang.simple_chess.Const;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -52,13 +53,15 @@ public class GrabBlock extends Block {
             return super.useItemOn(itemStack, state, level, pos, player, hand, hitResult);
         }
 
-        if (level.isClientSide()) {
-            return InteractionResult.SUCCESS;
-        }
-
         if (!(itemStack.getItem() instanceof BlockItem blockItem)) {
             Const.LOG.error("expected block item");
             return InteractionResult.FAIL;
+        }
+
+        player.playSound(SoundEvents.STONE_PLACE);
+
+        if (level.isClientSide()) {
+            return InteractionResult.SUCCESS;
         }
 
         Block block = blockItem.getBlock();
