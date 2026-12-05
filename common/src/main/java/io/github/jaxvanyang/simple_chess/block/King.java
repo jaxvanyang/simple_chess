@@ -8,7 +8,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class King extends DirectionBlock {
-    private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 24, 13);
+    private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 20, 13);
 
     public King(Properties properties) {
         super(properties);
