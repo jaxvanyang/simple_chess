@@ -1,7 +1,7 @@
 package io.github.jaxvanyang.simple_chess;
 
 import io.github.jaxvanyang.simple_chess.block.*;
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -88,10 +88,10 @@ public class ModBlocks {
                     "chess_tab"
             )
     );
-    public static final CreativeModeTab CHESS_TAB = FabricCreativeModeTab.builder()
+    public static final CreativeModeTab CHESS_TAB = FabricItemGroup.builder()
             .icon(() -> new ItemStack(WHITE_PAWN))
             .title(Component.translatable("itemGroup.simple_chess"))
-            .displayItems((_, output) -> {
+            .displayItems((p, output) -> {
                 // sort by piece value
                 output.accept(WHITE_PAWN);
                 output.accept(WHITE_KNIGHT);

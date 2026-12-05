@@ -48,7 +48,7 @@ public class GrabBlock extends Block {
             InteractionHand hand,
             BlockHitResult hitResult
     ) {
-        if (hand == InteractionHand.OFF_HAND || !(itemStack.is(PIECE_ITEM) && itemStack.count() == 1 && state.is(
+        if (hand == InteractionHand.OFF_HAND || !(itemStack.is(PIECE_ITEM) && itemStack.getCount() == 1 && state.is(
                 PIECE_BLOCK))) {
             return super.useItemOn(itemStack, state, level, pos, player, hand, hitResult);
         }
