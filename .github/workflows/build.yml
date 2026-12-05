@@ -46,10 +46,10 @@ jobs:
       - uses: Kira-NT/mc-publish@v3
         with:
           files: '*-fabric-*.jar'
-          modrinth-id: LJxszJoe
+          modrinth-id: RIS4uGGG
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
       - uses: Kira-NT/mc-publish@v3
         with:
           files: '*-neoforge-*.jar'
-          modrinth-id: LJxszJoe
+          modrinth-id: RIS4uGGG
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
