@@ -1,13 +1,13 @@
 package io.github.jaxvanyang.simple_chess;
 
 import io.github.jaxvanyang.simple_chess.block.*;
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -83,15 +83,15 @@ public class ModBlocks {
     );
     public static final ResourceKey<CreativeModeTab> CHESS_TAB_KEY = ResourceKey.create(
             BuiltInRegistries.CREATIVE_MODE_TAB.key(),
-            Identifier.fromNamespaceAndPath(
+            ResourceLocation.fromNamespaceAndPath(
                     MOD_ID,
                     "chess_tab"
             )
     );
-    public static final CreativeModeTab CHESS_TAB = FabricCreativeModeTab.builder()
+    public static final CreativeModeTab CHESS_TAB = FabricItemGroup.builder()
             .icon(() -> new ItemStack(WHITE_PAWN))
             .title(Component.translatable("itemGroup.simple_chess"))
-            .displayItems((_, output) -> {
+            .displayItems((p, output) -> {
                 // sort by piece value
                 output.accept(WHITE_PAWN);
                 output.accept(WHITE_KNIGHT);
@@ -120,18 +120,18 @@ public class ModBlocks {
     ) {
         ResourceKey<Block> blockKey = keyOfBlock(name);
         ResourceKey<Item> itemKey = keyOfItem(name);
-        Block block = blockFactory.apply(properties.setId(blockKey));
-        BlockItem blockItem = new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix());
+        Block block = blockFactory.apply(properties);
+        BlockItem blockItem = new BlockItem(block, new Item.Properties());
         Registry.register(BuiltInRegistries.ITEM, itemKey, blockItem);
 
         return Registry.register(BuiltInRegistries.BLOCK, blockKey, block);
     }
 
     private static ResourceKey<Block> keyOfBlock(String name) {
-        return ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, name));
+        return ResourceKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(MOD_ID, name));
     }
 
     private static ResourceKey<Item> keyOfItem(String name) {
-        return ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, name));
+        return ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MOD_ID, name));
     }
 }

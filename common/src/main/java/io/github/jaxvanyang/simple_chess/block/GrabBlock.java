@@ -22,14 +22,14 @@ import net.minecraft.world.phys.BlockHitResult;
 public class GrabBlock extends Block {
     public static final TagKey<Block> PIECE_BLOCK = TagKey.create(
             Registries.BLOCK,
-            Identifier.fromNamespaceAndPath(
+            ResourceLocation.fromNamespaceAndPath(
                     "simple_chess",
                     "chess_piece"
             )
     );
     public static final TagKey<Item> PIECE_ITEM = TagKey.create(
             Registries.ITEM,
-            Identifier.fromNamespaceAndPath(
+            ResourceLocation.fromNamespaceAndPath(
                     "simple_chess",
                     "chess_piece"
             )
@@ -40,7 +40,7 @@ public class GrabBlock extends Block {
     }
 
     @Override
-    protected InteractionResult useItemOn(
+    protected ItemInteractionResult useItemOn(
             ItemStack itemStack,
             BlockState state,
             Level level,
@@ -49,14 +49,14 @@ public class GrabBlock extends Block {
             InteractionHand hand,
             BlockHitResult hitResult
     ) {
-        if (hand == InteractionHand.OFF_HAND || !(itemStack.is(PIECE_ITEM) && itemStack.count() == 1 && state.is(
+        if (hand == InteractionHand.OFF_HAND || !(itemStack.is(PIECE_ITEM) && itemStack.getCount() == 1 && state.is(
                 PIECE_BLOCK))) {
             return super.useItemOn(itemStack, state, level, pos, player, hand, hitResult);
         }
 
         if (!(itemStack.getItem() instanceof BlockItem blockItem)) {
             Const.LOG.error("expected block item");
-            return InteractionResult.FAIL;
+            return ItemInteractionResult.FAIL;
         }
 
         player.playSound(SoundEvents.STONE_PLACE);
