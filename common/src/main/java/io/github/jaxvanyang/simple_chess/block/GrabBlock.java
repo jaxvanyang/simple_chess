@@ -14,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
@@ -57,7 +58,7 @@ public class GrabBlock extends Block {
             return InteractionResult.FAIL;
         }
 
-        player.playSound(Blocks.STONE.defaultBlockState().getSoundType().getPlaceSound());
+        player.playSound(SoundType.STONE.getPlaceSound());
 
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
