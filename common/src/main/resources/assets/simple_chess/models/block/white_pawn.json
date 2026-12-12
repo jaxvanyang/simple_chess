@@ -1,24 +1,23 @@
 {
 	"format_version": "1.21.11",
 	"credit": "Made with Blockbench",
-	"parent": "simple_chess:block/chess_piece",
+	"parent": "simple_chess:block/white_queen",
 	"textures": {
-		"0": "simple_chess:block/white_piece_bottom",
-		"1": "simple_chess:block/white_piece_side",
-		"2": "simple_chess:block/white_piece_top",
-		"particle": "simple_chess:block/white_piece_bottom"
+		"0_0": "simple_chess:block/white_piece_bottom",
+		"0_1": "simple_chess:block/white_piece_side",
+		"0_2": "simple_chess:block/white_piece_top"
 	},
 	"elements": [
 		{
 			"from": [3, 0, 3],
 			"to": [13, 3, 13],
 			"faces": {
-				"north": {"uv": [3, 13, 13, 16], "texture": "#1"},
-				"east": {"uv": [3, 13, 13, 16], "texture": "#1"},
-				"south": {"uv": [3, 13, 13, 16], "texture": "#1"},
-				"west": {"uv": [3, 13, 13, 16], "texture": "#1"},
-				"up": {"uv": [3, 3, 13, 13], "texture": "#2"},
-				"down": {"uv": [3, 3, 13, 13], "texture": "#0"}
+				"north": {"uv": [0, 1, 10, 4], "texture": "#0_1"},
+				"east": {"uv": [0, 1, 10, 4], "texture": "#0_1"},
+				"south": {"uv": [0, 1, 10, 4], "texture": "#0_1"},
+				"west": {"uv": [0, 1, 10, 4], "texture": "#0_1"},
+				"up": {"uv": [0, 0, 10, 10], "texture": "#0_2"},
+				"down": {"uv": [0, 0, 10, 10], "texture": "#0_0"}
 			}
 		},
 		{
@@ -26,12 +25,12 @@
 			"to": [11, 12, 11],
 			"rotation": {"angle": 0, "axis": "y", "origin": [5, 4, 5]},
 			"faces": {
-				"north": {"uv": [5, 4, 11, 13], "texture": "#1"},
-				"east": {"uv": [5, 4, 11, 13], "texture": "#1"},
-				"south": {"uv": [5, 4, 11, 13], "texture": "#1"},
-				"west": {"uv": [5, 4, 11, 13], "texture": "#1"},
-				"up": {"uv": [5, 5, 11, 11], "texture": "#2"},
-				"down": {"uv": [5, 5, 11, 11], "texture": "#0"}
+				"north": {"uv": [10, 3, 16, 12], "texture": "#0_1"},
+				"east": {"uv": [10, 3, 16, 12], "texture": "#0_1"},
+				"south": {"uv": [10, 3, 16, 12], "texture": "#0_1"},
+				"west": {"uv": [10, 3, 16, 12], "texture": "#0_1"},
+				"up": {"uv": [1, 1, 7, 7], "texture": "#0_2"},
+				"down": {"uv": [2, 2, 8, 8], "texture": "#0_0"}
 			}
 		},
 		{
@@ -39,12 +38,12 @@
 			"to": [12, 11, 12],
 			"rotation": {"angle": 0, "axis": "y", "origin": [4, 9, 4]},
 			"faces": {
-				"north": {"uv": [4, 4, 12, 6], "texture": "#1"},
-				"east": {"uv": [4, 4, 12, 6], "texture": "#1"},
-				"south": {"uv": [4, 4, 12, 6], "texture": "#1"},
-				"west": {"uv": [4, 4, 12, 6], "texture": "#1"},
-				"up": {"uv": [4, 4, 12, 12], "texture": "#2"},
-				"down": {"uv": [4, 4, 12, 12], "texture": "#0"}
+				"north": {"uv": [0, 4, 8, 6], "texture": "#0_1"},
+				"east": {"uv": [0, 4, 8, 6], "texture": "#0_1"},
+				"south": {"uv": [0, 4, 8, 6], "texture": "#0_1"},
+				"west": {"uv": [0, 4, 8, 6], "texture": "#0_1"},
+				"up": {"uv": [1, 1, 9, 9], "texture": "#0_2"},
+				"down": {"uv": [1, 1, 9, 9], "texture": "#0_0"}
 			}
 		},
 		{
@@ -52,12 +51,12 @@
 			"to": [12, 16, 12],
 			"rotation": {"angle": 0, "axis": "y", "origin": [4, 10, 4]},
 			"faces": {
-				"north": {"uv": [4, 0, 12, 4], "texture": "#1"},
-				"east": {"uv": [4, 0, 12, 4], "texture": "#1"},
-				"south": {"uv": [4, 0, 12, 4], "texture": "#1"},
-				"west": {"uv": [4, 0, 12, 4], "texture": "#1"},
-				"up": {"uv": [4, 4, 12, 12], "texture": "#2"},
-				"down": {"uv": [4, 4, 12, 12], "texture": "#0"}
+				"north": {"uv": [1, 0, 9, 4], "texture": "#0_1"},
+				"east": {"uv": [1, 0, 9, 4], "texture": "#0_1"},
+				"south": {"uv": [1, 0, 9, 4], "texture": "#0_1"},
+				"west": {"uv": [1, 0, 9, 4], "texture": "#0_1"},
+				"up": {"uv": [1, 1, 9, 9], "texture": "#0_2"},
+				"down": {"uv": [1, 1, 9, 9], "texture": "#0_0"}
 			}
 		}
 	]

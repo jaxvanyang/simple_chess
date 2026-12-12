@@ -6,6 +6,7 @@
 		"0": "simple_chess:block/black_piece_bottom",
 		"1": "simple_chess:block/black_piece_side",
 		"2": "simple_chess:block/black_piece_top",
+		"3": "simple_chess:block/black_piece_head",
 		"particle": "simple_chess:block/black_piece_bottom"
 	}
 }
